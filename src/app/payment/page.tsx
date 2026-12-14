@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, whatsappHref } from "@/lib/site";
+import { camp, site, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Payment",
@@ -10,7 +10,7 @@ const steps = [
   "Select your Superhuman program.",
   "Submit your application form.",
   "Wait for approval.",
-  `Transfer ${site.prices.label} for 12 weeks through InstaPay.`,
+  `Transfer the amount for what you applied for through InstaPay (${camp.name}: ${camp.price}; 12-week program: ${site.prices.label}).`,
   "Write your full name and program in the payment reference.",
   "Take a screenshot of the completed transfer.",
   "Send the screenshot to Coach Omar on WhatsApp.",
@@ -30,7 +30,8 @@ export default function PaymentPage() {
               <br />
               Mobile number: <b>{site.instapayDisplay}</b>
               <br />
-              Amount: <b>{site.prices.label} / 12 weeks</b>
+              Amount: <b>{camp.price}</b> for the {camp.name}, or <b>{site.prices.label} / 12 weeks</b> for a
+              12-week program
               <br />
               Payment reference: Client full name + selected program
             </p>

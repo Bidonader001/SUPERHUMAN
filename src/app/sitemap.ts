@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const paths = [
     "",
+    "/camp",
     "/about",
     "/programs",
     "/process",
@@ -25,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({
     url: `${base}${path}`,
     changeFrequency: "weekly",
-    priority: path === "" ? 1 : 0.7,
+    priority: path === "" || path === "/camp" ? 1 : 0.7,
   }));
 }

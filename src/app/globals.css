@@ -674,3 +674,120 @@ th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 0.7rem
   .program-meta { grid-template-columns: 1fr; }
   .apply-form h2 { font-size: 1.35rem; }
 }
+
+/* ---------- 90-Day Lock-in Camp ---------- */
+.camp-bar {
+  position: relative;
+  z-index: 81;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 14px;
+  background: #fff;
+  color: #000;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+}
+.camp-bar b { font-weight: 700; }
+.camp-bar-cta { font-weight: 700; border-bottom: 1px solid #000; }
+.camp-bar:hover .camp-bar-cta { opacity: 0.6; }
+.camp-bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #000;
+  animation: camp-pulse 1.6s ease-in-out infinite;
+}
+@keyframes camp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.countdown {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.4rem 0 1.2rem;
+  min-height: 72px;
+}
+.countdown-unit {
+  min-width: 70px;
+  padding: 0.6rem 0.7rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.countdown-unit b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-unit span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.countdown-live {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.camp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.camp-price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.camp-price-row .muted { font-size: 0.8rem; letter-spacing: 0.06em; }
+.hero-alt { margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--steel); }
+.hero-alt a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+.camp-hero .hero-bg { opacity: 0.5; }
+.camp-callout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.camp-callout:hover { background: #fff; color: #000; }
+#apply { scroll-margin-top: 80px; }
+@media (min-width: 860px) and (max-width: 1099px) {
+  .nav-links { gap: 0.95rem; }
+  .nav-links a { font-size: 0.62rem; }
+}
+@media (max-width: 859px) {
+  .camp-bar { font-size: 0.64rem; letter-spacing: 0.08em; gap: 0.3rem 0.6rem; }
+  .camp-bar-meta { display: none; }
+  .countdown { gap: 0.4rem; }
+  .countdown-unit { min-width: 0; flex: 1; padding: 0.5rem 0.3rem 0.4rem; }
+  .countdown-unit b { font-size: 1.5rem; }
+  .camp-price { font-size: 1.5rem; }
+}
+.nav-links a.btn-solid { color: #000; }
+.nav-links a.btn-solid:hover { color: #fff; }
+body.menu-open .camp-bar { display: none; }

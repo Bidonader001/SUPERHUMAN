@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { instagramHref, nav, site, whatsappHref } from "@/lib/site";
+import { camp, instagramHref, nav, site, whatsappHref } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -24,6 +24,16 @@ export function Header() {
 
   return (
     <>
+      {pathname !== camp.href && (
+        <Link href={camp.applyHref} className="camp-bar">
+          <span className="camp-bar-dot" aria-hidden="true" />
+          <span className="camp-bar-text">
+            <b>{camp.name}</b>
+            <span className="camp-bar-meta"> · Starts {camp.startLabel} · {camp.price}</span>
+          </span>
+          <span className="camp-bar-cta">Apply now →</span>
+        </Link>
+      )}
       <div className={`mobile-menu ${open ? "open" : ""}`} id="mobile-nav">
         <div className="wrap mobile-menu-inner">
           {nav.map((item) => (
@@ -32,7 +42,10 @@ export function Header() {
             </Link>
           ))}
           <div className="mobile-menu-cta">
-            <Link href="/quiz" className="btn btn-solid">
+            <Link href={camp.applyHref} className="btn btn-solid">
+              Join the 90-Day Camp
+            </Link>
+            <Link href="/quiz" className="btn">
               Find My Program
             </Link>
             <a className="btn" href={whatsappHref()} target="_blank" rel="noreferrer">
@@ -53,8 +66,8 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/quiz" className="btn">
-              Find My Program
+            <Link href={camp.applyHref} className="btn btn-solid">
+              Join the Camp
             </Link>
           </nav>
           <button
@@ -98,6 +111,8 @@ export function Footer() {
         <div>
           <h3 className="silver">Explore</h3>
           <p>
+            <Link href={camp.href}>90-Day Lock-in Camp</Link>
+            <br />
             <Link href="/programs">Programs</Link>
             <br />
             <Link href="/about">About Omar</Link>
@@ -152,7 +167,7 @@ export function Floating() {
       <a href={instagramHref(site.instagramPersonal)} target="_blank" rel="noreferrer" title="Instagram">
         IG
       </a>
-      <Link href="/start" title="Start your program">
+      <Link href={camp.applyHref} title="Apply for the 90-Day Lock-in Camp">
         GO
       </Link>
     </div>

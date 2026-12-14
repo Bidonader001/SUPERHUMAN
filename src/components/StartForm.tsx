@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
 import { inboxList, sendFormSubmit } from "@/lib/formsubmit";
 import { programs } from "@/lib/programs";
-import { whatsappHref } from "@/lib/site";
+import { camp, whatsappHref } from "@/lib/site";
 
 const steps = ["You", "Goal", "Training", "Health"];
 
@@ -24,7 +24,7 @@ function validateCurrentStep(form: HTMLFormElement, step: number) {
   return "";
 }
 
-function Success({ needsActivation }: { needsActivation?: boolean }) {
+function Success({ needsActivation, isCamp }: { needsActivation?: boolean; isCamp?: boolean }) {
   return (
     <div className="card">
       <p className="ok">Application sent to {inboxList().join(" and ")}.</p>
@@ -39,7 +39,11 @@ function Success({ needsActivation }: { needsActivation?: boolean }) {
         </a>
         <a
           className="btn"
-          href={whatsappHref("Hello Coach Omar, I just submitted my Superhuman application.")}
+          href={whatsappHref(
+            isCamp
+              ? `Hello Coach Omar, I just applied for the ${camp.name}.`
+              : "Hello Coach Omar, I just submitted my Superhuman application.",
+          )}
           target="_blank"
           rel="noreferrer"
         >
@@ -50,9 +54,11 @@ function Success({ needsActivation }: { needsActivation?: boolean }) {
   );
 }
 
-function FormInner() {
+function FormInner({ campMode }: { campMode?: boolean }) {
   const params = useSearchParams();
-  const preset = params.get("program") ?? "";
+  const preset = campMode ? camp.name : (params.get("program") ?? "");
+  const isCampApplication = (form: HTMLFormElement) =>
+    new FormData(form).get("Preferred program") === camp.name;
   const alreadySent = params.get("sent") === "1";
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
@@ -60,6 +66,7 @@ function FormInner() {
   const [ok, setOk] = useState(alreadySent);
   const [needsActivation, setNeedsActivation] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [appliedToCamp, setAppliedToCamp] = useState(Boolean(campMode));
 
   function goNext() {
     const form = formRef.current;
@@ -89,7 +96,11 @@ function FormInner() {
     setBusy(true);
     setStatus("Sending your application…");
     try {
-      const result = await sendFormSubmit(new FormData(form), "Superhuman — New program application");
+      const subject = isCampApplication(form)
+        ? `Superhuman — ${camp.name} application`
+        : "Superhuman — New program application";
+      const result = await sendFormSubmit(new FormData(form), subject);
+      setAppliedToCamp(isCampApplication(form));
       setNeedsActivation(Boolean(result.needsActivation));
       setOk(true);
     } catch (err) {
@@ -98,7 +109,7 @@ function FormInner() {
     }
   }
 
-  if (ok) return <Success needsActivation={needsActivation} />;
+  if (ok) return <Success needsActivation={needsActivation} isCamp={appliedToCamp} />;
 
   return (
     <form className="form apply-form" ref={formRef} onSubmit={onSubmit} noValidate>
@@ -176,6 +187,9 @@ function FormInner() {
             Preferred Superhuman program
             <select name="Preferred program" defaultValue={preset} required>
               <option value="">Help me choose</option>
+              <option value={camp.name}>
+                {camp.name} — {camp.datesShort}
+              </option>
               {programs.map((p) => (
                 <option key={p.slug} value={p.shortName}>
                   {p.shortName}
@@ -184,7 +198,7 @@ function FormInner() {
             </select>
           </label>
           <label className="span-2">
-            What would make the next 12 weeks a success?
+            {campMode ? "What does Day 90 look like for you?" : "What would make the next 12 weeks a success?"}
             <textarea name="12-week success" required placeholder="Be specific: a race, a look, a lift, a time, a habit." />
           </label>
           <label>
@@ -348,10 +362,10 @@ function FormInner() {
   );
 }
 
-export function StartForm() {
+export function StartForm({ campMode }: { campMode?: boolean } = {}) {
   return (
     <Suspense fallback={<p>Loading form…</p>}>
-      <FormInner />
+      <FormInner campMode={campMode} />
     </Suspense>
   );
 }

@@ -34,7 +34,7 @@ Still needed from Omar:
 - Genuine testimonials and approved transformation photos
 - Admin password via environment variable `ADMIN_PASSWORD`
 
-Default admin login: `/admin` password `SuperhumanAdmin2026` — change this.
+Admin login: `/admin`. Set the password with the `ADMIN_PASSWORD` environment variable in Vercel.
 
 ## Publishing
 

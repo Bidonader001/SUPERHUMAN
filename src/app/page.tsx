@@ -3,7 +3,8 @@ import { Ticker } from "@/components/Chrome";
 import { HeroReel, PhotoMarquee } from "@/components/Motion";
 import { DietPlanBadge } from "@/components/DietPlanBadge";
 import { programs } from "@/lib/programs";
-import { instagramHref, site, whatsappHref } from "@/lib/site";
+import { CampCountdown } from "@/components/Countdown";
+import { camp, instagramHref, site, whatsappHref } from "@/lib/site";
 
 const pillars = ["Strength", "Endurance", "Athleticism", "Discipline", "Longevity"];
 
@@ -20,33 +21,43 @@ export default function HomePage() {
       <section className="hero">
         <HeroReel />
         <div className="wrap hero-content">
-          <p className="kicker">Omar Zoromba</p>
+          <p className="kicker">New · First round · Applications open</p>
           <Ticker />
           <h1>
-            Become more than fit.
+            The 90-Day
             <br />
-            Become Superhuman.
+            Lock-in Camp.
           </h1>
-          <p className="lead">12-week performance programs. One price. One decision: which program fits you.</p>
-          <p className="silver">{site.prices.label} / 12 weeks</p>
+          <p className="lead">
+            {camp.datesShort} with Coach Omar Zoromba. Training program, nutrition plan, weekly check-ins, group
+            workouts and a travel camp. Lock in for 90 days and become Superhuman.
+          </p>
+          <CampCountdown />
+          <div className="camp-price-row">
+            <span className="camp-price">{camp.price}</span>
+            <span className="muted">{camp.priceNote}</span>
+          </div>
           <div className="chips">
-            {["Hybrid", "HYROX", "Swim", "Run", "Strength"].map((x) => (
+            {camp.tracks.map((x) => (
               <span className="chip" key={x}>
                 {x}
               </span>
             ))}
           </div>
           <div className="btn-row">
-            <Link className="btn btn-solid" href="/quiz">
-              Find My Program
+            <Link className="btn btn-solid" href={camp.applyHref}>
+              Apply for the Camp
             </Link>
-            <Link className="btn" href="/programs">
-              Explore Programs
+            <Link className="btn" href={camp.href}>
+              What&apos;s inside
             </Link>
-            <a className="btn btn-ghost" href={whatsappHref()} target="_blank" rel="noreferrer">
+            <a className="btn btn-ghost" href={whatsappHref(camp.whatsappText)} target="_blank" rel="noreferrer">
               Talk to Coach Omar
             </a>
           </div>
+          <p className="hero-alt">
+            Want a 12-week program instead? <Link href="/quiz">Find my program →</Link>
+          </p>
         </div>
       </section>
 

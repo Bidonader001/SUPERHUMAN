@@ -22,8 +22,35 @@ export const site = {
   },
 } as const;
 
+export const camp = {
+  name: "90-Day Lock-in Camp",
+  fullName: "Superhuman 90-Day Lock-in Camp with Omar Zoromba",
+  href: "/camp",
+  applyHref: "/camp#apply",
+  // Day 1 at midnight Cairo time. The countdown on the site reads this.
+  startDate: "2027-01-01T00:00:00+02:00",
+  startLabel: "1 January 2027",
+  endLabel: "31 March 2027",
+  datesShort: "1 Jan – 31 Mar 2027",
+  price: "EGP 5,999",
+  priceNote: "First-round price for the full 90 days",
+  format: "Hybrid: online program + in-person sessions",
+  includes: [
+    { title: "Training program", text: "Your 90-day Superhuman program, built around your goal and your week." },
+    { title: "Nutrition plan", text: "A diet plan from Coach Omar, customized for your goal." },
+    { title: "Weekly check-ins", text: "Every week Omar reviews your progress and adjusts the plan." },
+    { title: "Group workouts", text: "In-person gatherings and sessions with the Superhuman crew." },
+    { title: "Travel camp", text: "A Superhuman training trip together during the 90 days." },
+    { title: "The Superhuman culture", text: "Like-minded people, each chasing their own goal, pushing each other." },
+  ],
+  tracks: ["Fat loss", "Hybrid performance", "Life transformation", "Event prep"],
+  whatsappText:
+    "Hello Coach Omar, I want to join the Superhuman 90-Day Lock-in Camp (1 Jan – 31 Mar 2027). My main goal is ________.",
+} as const;
+
 export const nav = [
   { href: "/", label: "Home" },
+  { href: "/camp", label: "90-Day Camp" },
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/quiz", label: "Find Your Program" },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StartForm } from "@/components/StartForm";
+import { camp } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Start Your Program",
@@ -17,6 +19,12 @@ export default function StartPage() {
           Zoromba, customized for your goal, to help you lock in. After approval, continue to InstaPay. Medical details
           stay private and are never shown on the website.
         </p>
+        <Link href={camp.applyHref} className="camp-callout">
+          <span>
+            <b>{camp.name}</b> · {camp.datesShort} · {camp.price}
+          </span>
+          <span>Apply for the camp →</span>
+        </Link>
         <StartForm />
       </div>
     </section>
